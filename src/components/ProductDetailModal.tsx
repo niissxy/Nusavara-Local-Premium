@@ -265,7 +265,7 @@ export default function ProductDetailModal({
 
   return (
     <div className={`fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 font-sans ${themeMode === "dark" ? "dark" : ""}`}>
-      <div className="bg-white dark:bg-stone-900 rounded-3xl w-full max-w-3xl h-[88vh] sm:h-[84vh] md:h-[580px] p-4 sm:p-5 md:p-6 shadow-2xl border border-stone-200 dark:border-stone-850 text-stone-900 dark:text-stone-100 relative flex flex-col justify-between overflow-hidden">
+      <div className="bg-white dark:bg-stone-900 rounded-3xl w-full max-w-3xl h-[88vh] sm:h-[84vh] lg:h-[580px] p-4 sm:p-5 lg:p-6 shadow-2xl border border-stone-200 dark:border-stone-850 text-stone-900 dark:text-stone-100 relative flex flex-col justify-between overflow-hidden">
         
         {/* Close Button Trigger */}
         <button
@@ -276,12 +276,12 @@ export default function ProductDetailModal({
         </button>
 
         {/* Scrollable body content - Unified scrollable area for consistent scrolling across mobile, tablet, and desktop */}
-        <div className="flex-1 overflow-y-auto w-full pt-10 md:pt-0 pb-24">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
+        <div className="flex-1 overflow-y-auto w-full pt-10 lg:pt-0 pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
             
             {/* Left Visual Column */}
-            <div className="md:col-span-5 flex flex-col gap-4">
-              <div className="space-y-4 w-full max-w-[180px] sm:max-w-[220px] md:max-w-none mx-auto">
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="space-y-4 w-full max-w-[180px] sm:max-w-[220px] lg:max-w-none mx-auto">
                 {product.badge && product.badge.length > 0 && (
                   <div className="text-center md:text-left">
                     <span className="inline-block px-2.5 py-1.5 bg-amber-500/10 dark:bg-amber-500/5 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-[10px] font-mono font-bold uppercase tracking-wider rounded-lg">
@@ -311,7 +311,7 @@ export default function ProductDetailModal({
               </div>
 
               {/* AI description helper module - Crucial highlight of AI feature */}
-              <div className="p-3 bg-stone-950 text-white rounded-xl border border-stone-850 w-full max-w-[280px] sm:max-w-[320px] md:max-w-none mx-auto">
+              <div className="p-3 bg-stone-950 text-white rounded-xl border border-stone-850 w-full max-w-[280px] sm:max-w-[320px] lg:max-w-none mx-auto">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="text-[9px] uppercase font-mono tracking-widest text-amber-300 font-bold flex items-center gap-1">
                     <Sparkles className="w-3 h-3 animate-bounce" /> Smart AI Writer
@@ -358,7 +358,7 @@ export default function ProductDetailModal({
           </div>
 
           {/* Right Info Column */}
-          <div className="md:col-span-7 flex flex-col min-h-0 gap-4 text-left">
+          <div className="lg:col-span-7 flex flex-col min-h-0 gap-4 text-left">
               
               {/* Product Header details */}
               <div className="space-y-1.5">
@@ -737,7 +737,7 @@ export default function ProductDetailModal({
                 onAddToCart(product, selectedQty, selectedSize || undefined, selectedColor || undefined);
                 onClose();
               }}
-              className={`px-1.5 py-1 sm:px-3 sm:py-2 md:px-4 md:py-2.5 text-[9px] sm:text-xs font-bold tracking-wider uppercase flex items-center gap-0.5 sm:gap-1.5 transition-all cursor-pointer rounded-md sm:rounded-lg ${
+              className={`px-1.5 py-1 sm:px-3 sm:py-2 lg:px-4 lg:py-2.5 text-[9px] sm:text-xs font-bold tracking-wider uppercase flex items-center gap-0.5 sm:gap-1.5 transition-all cursor-pointer rounded-md sm:rounded-lg ${
                 currentTemplate.primaryColor
               } dark:bg-amber-500 dark:text-stone-950 dark:hover:bg-amber-400 dark:border-amber-500`}
             >
@@ -754,7 +754,7 @@ export default function ProductDetailModal({
 
             <button
               onClick={handleWhatsAppInquiry}
-              className="px-1.5 py-1 sm:px-3 sm:py-2 md:px-4 md:py-2.5 text-[9px] sm:text-xs font-bold tracking-wider uppercase border border-stone-300 dark:border-stone-700 hover:border-stone-900 dark:hover:border-stone-100 bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-700 rounded-md sm:rounded-lg text-stone-850 dark:text-stone-200 flex items-center gap-0.5 sm:gap-1.5 cursor-pointer transition-all"
+              className="px-1.5 py-1 sm:px-3 sm:py-2 lg:px-4 lg:py-2.5 text-[9px] sm:text-xs font-bold tracking-wider uppercase border border-stone-300 dark:border-stone-700 hover:border-stone-900 dark:hover:border-stone-100 bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-700 rounded-md sm:rounded-lg text-stone-850 dark:text-stone-200 flex items-center gap-0.5 sm:gap-1.5 cursor-pointer transition-all"
             >
               <span>
                 {lang === "id" ? "Tanya WA" :
