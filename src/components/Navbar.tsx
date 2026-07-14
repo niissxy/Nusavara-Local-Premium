@@ -11,6 +11,7 @@ import {
   LayoutGrid
 } from "lucide-react";
 import { staticTranslations } from "../data/staticTranslations";
+import logoImg from "../assets/images/nusavara_logo_1783916675914.jpg";
 
 interface NavbarProps {
   activeView: string;
@@ -160,10 +161,10 @@ export default function Navbar({
       isDark ? "bg-stone-950/95 border-stone-850 text-stone-100" : "bg-white/95 border-stone-200 text-stone-900"
     }`}>
       {/* Super Top micro bar for language & template selections */}
-      <div className={`text-[10px] py-1 px-4 border-b transition-colors ${
+      <div className={`text-[10px] py-1 border-b transition-colors ${
         isDark ? "bg-stone-900 border-stone-800 text-stone-400" : "bg-stone-50 border-stone-100 text-stone-500"
       }`}>
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1">
           <span className="font-mono text-[9px] uppercase tracking-wider">{t("tagline")}</span>
           
           <div className="flex items-center gap-4">
@@ -264,7 +265,7 @@ export default function Navbar({
       </div>
 
       {/* Primary Header Navbar content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           
           {/* Logo & Corporate Brand */}
@@ -274,7 +275,7 @@ export default function Navbar({
           >
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden border border-amber-500/30 flex items-center justify-center bg-stone-950 group-hover:scale-105 transition-all shadow-md">
               <img
-                src="/nusavara_logo.png"
+                src={logoImg}
                 alt="Nusavara Brand Logo"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"

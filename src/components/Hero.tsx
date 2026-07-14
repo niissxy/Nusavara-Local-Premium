@@ -306,7 +306,7 @@ export default function Hero({ currentTemplate, currentLang, onNavigate, brandSe
   };
 
   return (
-    <div className="relative overflow-hidden transition-all duration-700 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="relative overflow-hidden transition-all duration-700 py-12">
       {/* Visual Background Decoration based on Template Style Layout */}
       {currentTemplate.heroLayout === "editorial" && (
         <div className="absolute inset-0 bg-[#353330]/5 mix-blend-multiply pointer-events-none" />
@@ -321,7 +321,7 @@ export default function Hero({ currentTemplate, currentLang, onNavigate, brandSe
         <div className="absolute inset-0 border-4 border-dashed border-emerald-800/10 m-3 rounded-2xl pointer-events-none" />
       )}
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Dynamic Theme Display Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4 pb-8">
           

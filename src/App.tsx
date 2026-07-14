@@ -8,11 +8,13 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Catalog from "./components/Catalog";
 import ProductDetailModal from "./components/ProductDetailModal";
+import ProductDetailPage from "./components/ProductDetailPage";
 import CartCheckout from "./components/CartCheckout";
 import WishlistDrawer from "./components/WishlistDrawer";
 import AiAssistant from "./components/AiAssistant";
 import AdminPanel from "./components/AdminPanel";
 import StaticPages from "./components/StaticPages";
+import logoImg from "./assets/images/nusavara_logo_1783916675914.jpg";
 
 import {
   designTemplates,
@@ -209,6 +211,12 @@ export default function App() {
       window.removeEventListener("hashchange", handleLocationChange);
     };
   }, []);
+
+  React.useEffect(() => {
+    if (activeDetailProduct) {
+      window.scrollTo({ top: 0, behavior: "instant" as any });
+    }
+  }, [activeDetailProduct]);
 
   // -- Wishlist / Likes state --
   const [wishlist, setWishlist] = useState<string[]>([]);
@@ -823,7 +831,24 @@ export default function App() {
       />
 
       {/* 2. Primary Route Switch Viewports */}
-      <main id="main-content" className="flex-1 pb-16 space-y-32">
+      {activeDetailProduct ? (
+        <ProductDetailPage
+          product={activeDetailProduct}
+          onClose={() => setActiveDetailProduct(null)}
+          onAddToCart={(prod, qty, size, color) => {
+            handleAddToCart(prod, qty, size, color);
+            setActiveDetailProduct(null);
+            showToast(currentLang === "id" ? `${prod.name} ditambahkan ke keranjang` : `${prod.name} added to cart`, "success");
+          }}
+          currentTemplate={currentTemplate}
+          complianceDocs={complianceDocs}
+          currentLang={currentLang as any}
+          themeMode={themeMode}
+          onToggleWishlist={handleToggleWishlist}
+          isWishlisted={wishlist.includes(activeDetailProduct.id)}
+        />
+      ) : (
+        <main id="main-content" className="flex-1 pb-16 space-y-32">
         
         {/* Section: Home */}
         <section id="home" className="scroll-mt-28">
@@ -2010,21 +2035,6 @@ export default function App() {
           </div>
         </section>
       </main>
-
-      {/* 3. Immersive Product Detail Modal Window */}
-      {activeDetailProduct && (
-        <ProductDetailModal
-          product={activeDetailProduct}
-          onClose={() => setActiveDetailProduct(null)}
-          onAddToCart={(prod, qty, size, color) => {
-            handleAddToCart(prod, qty, size, color);
-            setActiveDetailProduct(null);
-          }}
-          currentTemplate={currentTemplate}
-          complianceDocs={complianceDocs}
-          currentLang={currentLang as any}
-          themeMode={themeMode}
-        />
       )}
 
       {/* 4. Beautiful Slide-over Checkout Drawer Cart */}
@@ -2096,7 +2106,7 @@ export default function App() {
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <img 
-                src="/nusavara_logo.png" 
+                src={logoImg} 
                 alt="Nusavara Logo" 
                 referrerPolicy="no-referrer"
                 className="w-8 h-8 rounded-full object-cover border border-amber-500/20"
